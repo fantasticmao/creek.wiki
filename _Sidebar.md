@@ -1,8 +1,0 @@
-- **English**
-  - [How to send a danmu message](#how-to-send-a-danmu-message)
-  - [How to self-build the danmu service](#how-to-self-build-the-danmu-service)
-  - [How to switch the danmu output device](#how-to-switch-the-danmu-output-device-such-as-display-or-projector)
-- **中文**
-  - [如何发送一条弹幕消息](#如何发送一条弹幕消息)
-  - [如何自建弹幕服务](#如何自建弹幕服务)
-  - [如何切换弹幕输出设备](#如何切换弹幕输出设备例如显示器或者投影仪)
