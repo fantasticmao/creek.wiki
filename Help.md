@@ -1,10 +1,10 @@
-[English](#English) / [中文](#中文)
+[English](#english) / [中文](#中文)
 
 ## English
 
 ### How to send a danmu message
 
-Creek has internally implemented a simple danmu service in the Local Area Network, which supports accepting and saving danmu data, and is bind to the `9508` port by default. If you don't want to troublesome a self-built danmu service, you can select "Enable local service" in "Preferences" -> "Services" to support users to send danmu in the LAN.
+Creek has internally implemented a simple danmu service **in the Local Area Network**, which supports accepting and saving danmu data, and is bind to the `9508` port by default. If you don't want to troublesome [a self-built danmu service](#how-to-self-build-the-danmu-service), you can select "Enable local service" in "Preferences" -> "Services" to support users to send danmu in the Local Area Network.
 
 In the "Enable Local Service" mode, users can send danmu messages by accessing the interface `http://{ip}:{port}/?msg=${msg}`. However, it should be noted that the local service can only work well within the Local Area Network (LAN). If users need to send danmu messages through the Wide Area Network (WAN), you need to build a danmu service by yourself that can be accessed in the WAN.
 
@@ -35,11 +35,11 @@ In the "close local service" mode, that is, when using the remote self-built dan
 
 Sending danmu messages by users and getting danmu messages by Creek is a typical scenario of "(multi) producer-(single) consumer" mode. Considering the simplicity of the self-built danmu service, it is a convention to use HTTP/HTTPS protocol in the communication process of "User - Danmu Service - Creek" instead of other protocols such as WebSocket or customized based on TCP.
 
-First, the self-built danmu service needs to provide an interface for pushing danmu messages. Normally, this interface should be POST method, but considering simplicity in scenarios such as Webhook, GET method is also feasible. This interface is provided for users, it can be packaged into a nice HTML page or a more convenient IM robot.
+First, the self-built danmu service needs to **provide an interface for pushing danmu messages**. Normally, this interface should use POST method, but considering simplicity in scenarios such as Webhook, using GET method is also acceptable. This interface is provided for users, it can be packaged into a nice HTML page or a more convenient IM robot.
 
-Second, the self-built danmu service needs to provide an interface for obtaining danmu messages. Creek obtains the danmu data using the HTTP rotation training scheme based on the "pull mode", and the rotation interval is 1 second. You need to ensure that the danmu messages will not be lost or be duplicate consumed, and you need to configure the URL address of this interface in "Preferences" -> "Services" -> "Remote Service URL".
+Second, the self-built danmu service needs to **provide an interface for obtaining danmu messages**. Creek obtains the danmu data using the HTTP rotation training scheme based on the "pull mode", and the rotation interval is 1 second. You need to ensure that the danmu messages will not be lost or be duplicate consumed, and you need to configure the URL address of this interface in "Preferences" -> "Services" -> "Remote Service URL".
 
-When obtaining danmu data, it is a convention to use HTTP Status 2xx indicates that the request is successful, and use HTTP Header `Content-Type: application/json` indicates that JSON type is returned. The format of the HTTP Response Body field is as follows:
+When obtaining danmu data, it is a convention to use HTTP Status 2xx indicates that the request is successful, and use HTTP Header `Content-Type: application/json` indicates that JSON type is returned. The format of HTTP Response Body fields are as follows:
 
 ```json
 [
