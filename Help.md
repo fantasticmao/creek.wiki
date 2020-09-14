@@ -29,7 +29,7 @@ N | | Local Server | | N
                 User
 ```
 
-In the "Close local service" mode, that is, when using the remote self-built danmu service, the user needs to push the danmu data in accordance with the specifications of the self-built service.
+In the "Disable local service" mode, that is, when using the remote self-built danmu service, the user needs to push the danmu data in accordance with the specifications of the self-built service.
 
 ### How to self-build the danmu service
 
@@ -80,7 +80,7 @@ N | | Local Server | | N
                 User
 ```
 
-当「关闭本地服务」模式下，即使用远程的自建弹幕服务时，用户需要按照自建服务的规范来推送弹幕数据。
+当「禁用本地服务」模式下，即使用远程的自建弹幕服务时，用户需要按照自建服务的规范来推送弹幕数据。
 
 ### 如何自建弹幕服务
 
