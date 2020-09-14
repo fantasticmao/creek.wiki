@@ -2,7 +2,7 @@
 
 ## English
 
-### How to send a danmu message
+### How to send danmu messages
 
 Creek has internally implemented a simple danmu service **in the Local Area Network**, which supports accepting and saving danmu data, and is bind to the `9508` port by default. If you don't want to troublesome [a self-built danmu service](#how-to-self-build-the-danmu-service), you can select "Enable local service" in "Preferences" -> "Services" to support users to send danmu in the Local Area Network.
 
@@ -53,7 +53,7 @@ When obtaining danmu data, it is a convention to use HTTP Status 2xx indicates t
 
 ## 中文
 
-### 如何发送一条弹幕消息
+### 如何发送弹幕消息
 
 Creek 内部实现了一个 **基于局域网** 的简易弹幕服务，支持弹幕数据的接收和存储，默认绑定 `9508` 端口。当您不希望大费周章地 [自建弹幕服务](#如何自建弹幕服务) 时，可以在「偏好设置」->「服务」中勾选「启用本地服务」，即可支持用户在局域网内发送弹幕。
 
