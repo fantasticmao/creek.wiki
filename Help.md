@@ -29,7 +29,7 @@ N | | Local Server | | N
                 User
 ```
 
-In the "close local service" mode, that is, when using the remote self-built danmu service, the user needs to push the danmu data in accordance with the specifications of the self-built service.
+In the "Close local service" mode, that is, when using the remote self-built danmu service, the user needs to push the danmu data in accordance with the specifications of the self-built service.
 
 ### How to self-build the danmu service
 
