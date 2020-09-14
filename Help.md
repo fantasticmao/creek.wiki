@@ -33,6 +33,22 @@ In the "close local service" mode, that is, when using the remote self-built dan
 
 ### How to self-build the danmu service
 
+Sending danmu messages by users and getting danmu messages by Creek is a typical scenario of "(multi) producer-(single) consumer" mode. Considering the simplicity of the self-built danmu service, it is a convention to use HTTP/HTTPS protocol in the communication process of "User - Danmu Service - Creek" instead of other protocols such as WebSocket or customized based on TCP.
+
+First, the self-built danmu service needs to provide an interface for pushing danmu messages. Normally, this interface should be POST method, but considering simplicity in scenarios such as Webhook, GET method is also feasible. This interface is provided for users, it can be packaged into a nice HTML page or a more convenient IM robot.
+
+Second, the self-built danmu service needs to provide an interface for obtaining danmu messages. Creek obtains the danmu data using the HTTP rotation training scheme based on the "pull mode", and the rotation interval is 1 second. You need to ensure that the danmu messages will not be lost or be duplicate consumed, and you need to configure the URL address of this interface in "Preferences" -> "Services" -> "Remote Service URL".
+
+When obtaining danmu data, it is a convention to use HTTP Status 2xx indicates that the request is successful, and use HTTP Header `Content-Type: application/json` indicates that JSON type is returned. The format of the HTTP Response Body field is as follows:
+
+```json
+[
+  {"msg": "How are you"},
+  {"msg": "I am fine, thank you, and you"},
+  {"msg": "Me too"}
+]
+```
+
 ### How to switch the danmu output device (such as Display or Projector)
 
 ## 中文
@@ -68,11 +84,11 @@ N | | Local Server | | N
 
 ### 如何自建弹幕服务
 
-用户发送弹幕和 Creek 获取弹幕是一个典型的「（多）生产者 - （单）消费者」模式的场景。考虑到自建弹幕服务的简单性，约定在「用户 - 弹幕服务 - Creek」通讯过程中均使用 HTTP / HTTPS 协议，而不是其它诸如 WebSocket 或者基于 TCP 定制的协议。
+用户发送弹幕消息和 Creek 获取弹幕消息是一个典型的「（多）生产者 - （单）消费者」模式的场景。考虑到自建弹幕服务的简单性，约定在「用户 - 弹幕服务 - Creek」通讯过程中均使用 HTTP/HTTPS 协议，而不是其它诸如 WebSocket 或者基于 TCP 定制的协议。
 
-首先，自建弹幕服务需要 **提供一个推送弹幕消息的接口**。规范地来说，这个接口应该得是 POST 方法的，但是考虑到在 Webhook 等场景下的简单性，GET 方法也是可行的。这个接口是提供给用户所使用的，它可以被包装成一个好看的 HTML 页面或者是更加方便的 IM 机器人。
+首先，自建弹幕服务需要 **提供一个推送弹幕消息的接口**。规范地来说，这个接口应该得是 POST 方法的，但是考虑到在 Webhook 等场景下的简单性，GET 方法也是可行的。这个接口是为用户提供的，它可以被包装成一个好看的 HTML 页面或者是更加方便的 IM 机器人。
 
-其次，自建弹幕服务需要 **提供一个获取弹幕消息的接口**。Creek 在获取弹幕数据时，采用基于「拉模式」的 HTTP 轮训方案，轮训间隔时间是 1 秒。您需要保证弹幕消息不会丢失和被重复消费，并且需要在「偏好设置」->「服务」->「远程服务 URL」中配置这个接口的 URL 地址。
+其次，自建弹幕服务需要 **提供一个获取弹幕消息的接口**。Creek 在获取弹幕数据时，采用基于「拉模式」的 HTTP 轮训方案，轮训间隔时间是 1 秒。您需要保证弹幕消息不会被丢失和被重复消费，并且需要在「偏好设置」->「服务」->「远程服务 URL」中配置这个接口的 URL 地址。
 
 在获取弹幕数据时，约定以 HTTP Status 2xx 表示请求成功，以 HTTP Header `Content-Type: application/json` 表示返回 JSON 数据，HTTP Response Body 字段格式如下：
 
