@@ -4,6 +4,8 @@
 
 ### How to send a danmu message
 
+Creek has internally implemented a simple danmu service in the Local Area Network, which supports accepting and saving danmu data, and is bind to the `9508` port by default. If you don't want to troublesome a self-built danmu service, you can select "Enable local service" in "Preferences" -> "Services" to support users to send danmu in LAN.
+
 ### How to self-build the danmu service
 
 ### How to switch the danmu output device (such as Display or Projector)
