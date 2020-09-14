@@ -4,7 +4,32 @@
 
 ### How to send a danmu message
 
-Creek has internally implemented a simple danmu service in the Local Area Network, which supports accepting and saving danmu data, and is bind to the `9508` port by default. If you don't want to troublesome a self-built danmu service, you can select "Enable local service" in "Preferences" -> "Services" to support users to send danmu in LAN.
+Creek has internally implemented a simple danmu service in the Local Area Network, which supports accepting and saving danmu data, and is bind to the `9508` port by default. If you don't want to troublesome a self-built danmu service, you can select "Enable local service" in "Preferences" -> "Services" to support users to send danmu in the LAN.
+
+In the "Enable Local Service" mode, users can send danmu messages by accessing the interface `http://{ip}:{port}/?msg=${msg}`. However, it should be noted that the local service can only work well within the Local Area Network (LAN). If users need to send danmu messages through the Wide Area Network (WAN), you need to build a danmu service by yourself that can be accessed in the WAN.
+
+The working model of the local service is as follows:
+
+```text
++----------LAN---------+
+| +-------Creek------+ |
+| |   +---------+    | |
+| |   | Display |    | |
+| |   +---------+    | |
+L |    ^ ^ ^ ^ ^     | L
+A | +--------------+ | A
+N | | Local Server | | N
+| | +--------------+ | |
+| +-------Creek------+ |
+|     ^         ^      |
+|     | OK      | Fail |
+|     User      |      |
++----------LAN--+------+
+                |
+                User
+```
+
+In the "close local service" mode, that is, when using the remote self-built danmu service, the user needs to push the danmu data in accordance with the specifications of the self-built service.
 
 ### How to self-build the danmu service
 
@@ -18,7 +43,7 @@ Creek 内部实现了一个 **基于局域网** 的简易弹幕服务，支持�
 
 在「启用本地服务」模式下，用户通过访问 `http://{ip}:{port}/?msg=${msg}` 接口，便可发送弹幕消息。但需要注意，本地服务只能在局域网（LAN）内正常工作，如果用户需要通过广域网（WAN）来发送弹幕消息，则需要您自行搭建可在广域网中访问的弹幕服务。
 
-本地服务的工作模式如下图所示：
+本地服务的工作模式如下所示：
 
 ```text
 +----------LAN---------+
